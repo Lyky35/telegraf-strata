@@ -71,12 +71,12 @@ def make_line(measurement, tags, fields, ts=None):
     for key, value in fields.items():
         if value is None:
             continue
-        if isinstance(value, bool):
-            field_parts.append(f"{key}={int(value)}i")
-        elif isinstance(value, int):
-            field_parts.append(f"{key}={value}i")
-        elif isinstance(value, float):
-            field_parts.append(f"{key}={value!r}")
+        if isinstance(value, (bool, int, float)):
+            # Always emit floats: InfluxDB v1 types each field once per
+            # measurement, and instances may report the same metric as
+            # int (cuda) or float (intel) — mixing them causes type
+            # conflicts and dropped points.
+            field_parts.append(f"{key}={float(value)!r}")
         else:
             field_parts.append(f'{key}="{esc_str_field(value)}"')
     if not field_parts:
