@@ -36,7 +36,7 @@ import urllib.error
 import urllib.request
 
 DEFAULT_INSTANCES = "cuda=http://10.0.0.21:8080,intel=http://10.0.0.21:8081"
-DEFAULT_API_KEY = "sk-strata-vkG32yOKMZcPrI50bzaEXpqhDGzqz4ux"
+DEFAULT_API_KEY = "sk-strata-"
 DEFAULT_TIMEOUT = 5.0
 
 
